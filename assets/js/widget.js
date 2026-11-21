@@ -13,7 +13,9 @@
   const ERROR_BORDER = "border-red-500";
   const DEFAULT_BORDER = "border-line";
 
-  const numberFormat = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 1 });
+  const numberFormat = new Intl.NumberFormat("uk-UA", {
+    maximumFractionDigits: 1,
+  });
   const dateFormat = new Intl.DateTimeFormat("uk-UA", {
     day: "numeric",
     month: "long",
@@ -67,7 +69,8 @@
 
     const missing = Object.keys(el).filter((key) => !el[key]);
     if (missing.length > 0) {
-      console.warn(`Планувальник читання не запущено: немає елементів ${missing.join(", ")}`);
+      const list = missing.join(", ");
+      console.warn(`Планувальник читання не запущено, бракує: ${list}`);
       return;
     }
 
@@ -96,7 +99,9 @@
         empty: "Вкажи, скільки хвилин на день читаєш.",
         integer: "Кількість хвилин — ціле число.",
       });
-      const pagesPerHour = Object.hasOwn(PACE, el.pace.value) ? PACE[el.pace.value] : null;
+      const pagesPerHour = Object.hasOwn(PACE, el.pace.value)
+        ? PACE[el.pace.value]
+        : null;
 
       setFieldState("pages", pages.error || "");
       setFieldState("minutes", minutes.error || "");
@@ -126,12 +131,15 @@
     el.minutes.addEventListener("input", update);
     el.pace.addEventListener("change", update);
     el.weekends.addEventListener("change", update);
-    root.querySelector("form")?.addEventListener("submit", (event) => event.preventDefault());
+    root
+      .querySelector("form")
+      ?.addEventListener("submit", (event) => event.preventDefault());
 
     update();
   }
 
-  const start = () => document.querySelectorAll("[data-planner]").forEach(initPlanner);
+  const start = () =>
+    document.querySelectorAll("[data-planner]").forEach(initPlanner);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
