@@ -1,5 +1,5 @@
 // Планувальник читання ReadSpace
-const form = document.getElementById("planner-form");
+const plannerForm = document.getElementById("planner-form");
 const pagesInput = document.getElementById("planner-pages");
 const minutesInput = document.getElementById("planner-minutes");
 const paceSelect = document.getElementById("planner-pace");
